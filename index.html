@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HighFive Technologies - Solicitud de Colaborador</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#7c3aed;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial; background:linear-gradient(180deg,#061024 0%, #07162a 100%); color:#e6eef8; margin:0; padding:32px; display:flex; align-items:flex-start; justify-content:center; min-height:100vh}
+    .container{width:900px; max-width:96%; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); padding:28px; border-radius:14px; box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px;font-size:20px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .grid{display:grid; grid-template-columns:1fr 320px; gap:18px}
+    .card{background:var(--card); padding:14px; border-radius:10px; border:1px solid rgba(255,255,255,0.02)}
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+    input[type=text], select, textarea{width:100%; padding:10px 12px; background:var(--glass); border:1px solid rgba(255,255,255,0.03); color:inherit; border-radius:8px}
+    .row{display:flex; gap:10px}
+    .small{font-size:13px; color:var(--muted)}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .files{display:flex; gap:8px; margin-top:8px}
+    .disabled{opacity:0.35; pointer-events:none}
+    .positions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .position{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+    .position input{margin-right:10px}
+    .muted-note{font-size:13px;color:var(--muted);margin-top:8px}
+    .footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+    .cred{display:none; text-align:center}
+    .cred .badges{display:flex;gap:10px;justify-content:center;margin-top:12px}
+    .cred-card{background:linear-gradient(90deg,#07102a,#0a1830); padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04); width:100%}
+    .hidden{display:none}
+    @media(max-width:760px){.grid{grid-template-columns:1fr;}.container{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formulario — Postulación para equipo de desarrollo</h1>
+    <p class="lead">Bienvenido a HighFive Technologies. Completa este formulario para optar por un puesto colaborador. Lee cuidadosamente los términos y contratos.</p>
+
+    <div id="mainArea" class="grid">
+      <div class="card">
+        <label>Nombre completo</label>
+        <input id="name" type="text" placeholder="Tu nombre" />
+
+        <div style="margin-top:12px">
+          <label>¿Tienes experiencia colaborando en equipos?</label>
+          <select id="experience">
+            <option value="">-- Selecciona --</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>País de origen</label>
+          <select id="country">
+            <option value="">-- Selecciona --</option>
+            <option value="MEXICO">MEXICO</option>
+            <option value="EE.UU">EE.UU</option>
+            <option value="RUSSIA">RUSSIA</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Elige Estudio de Origen</label>
+          <select id="studio">
+            <option value="">-- Selecciona --</option>
+            <option value="EULA">HighFive EULA</option>
+            <option value="NORTH">HighFive North</option>
+            <option value="TECH">HighFive Technologies</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Documento informativo</label>
+          <textarea id="docText" rows="4" readonly>Si estás de acuerdo con trabajar aquí, posiblemente puedas generar Robux con nosotros cada cierto tiempo. A partir de septiembre. Si vas a colaborar con nosotros debes firmar unos contratos.</textarea>
+          <div class="files">
+            <button id="installDocs" class="btn">Instalar documentos</button>
+            <button id="viewDocs" class="btn ghost">Verlos online</button>
+          </div>
+          <div style="margin-top:8px">
+            <input type="checkbox" id="agreeDocs" /> <label for="agreeDocs" style="display:inline-block;margin-left:8px">Estoy de acuerdo</label>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>¿A qué equipo quieres pertenecer?</label>
+          <div id="positions" class="positions">
+            <label class="position" data-role="QA"><input type="radio" name="role" value="QA"/> <span>QA TESTER</span> <strong>120 - 200 ROBUX NETOS</strong></label>
+            <label class="position" data-role="TRADUCTIONS"><input type="radio" name="role" value="TRADUCTIONS"/> <span>Traductions SQLA</span> <strong>620 ROBUX netos</strong></label>
+            <label class="position" data-role="PROGRAMMER"><input type="radio" name="role" value="PROGRAMMER"/> <span>Programmer DV</span> <strong>840 ROBUX netos</strong></label>
+            <label class="position" data-role="ART"><input type="radio" name="role" value="ART"/> <span>Art 3D</span> <strong>300 ROBUX NETOS</strong></label>
+            <label class="position" data-role="OPTIM"><input type="radio" name="role" value="OPTIM"/> <span>Optimizacion SD</span> <strong>3.400 ROBUX netos</strong></label>
+            <label class="position" data-role="MARKETING"><input type="radio" name="role" value="MARKETING"/> <span>Marketing</span> <strong>3.900 ROBUX NETOS</strong></label>
+          </div>
+        </div>
+
+        <div class="muted-note">Antes de aceptar: asegúrate de elegir país, estudio, leer y aceptar los documentos y marcar el checkbox final.</div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+          <input type="checkbox" id="checkedDone" /> <label for="checkedDone" style="display:inline-block;margin-left:8px">Lo hice.</label>
+        </div>
+
+        <div class="footer">
+          <div class="small">¿Leíste los términos y contratos? Aceptas iniciar como colaborador oficial de HighFive?</div>
+          <button id="acceptBtn" class="btn" disabled>Aceptar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Resumen / Vista previa</h3>
+        <div id="preview">
+          <p><strong>Nombre:</strong> <span id="pname">—</span></p>
+          <p><strong>Experiencia:</strong> <span id="pexp">—</span></p>
+          <p><strong>País:</strong> <span id="pcountry">—</span></p>
+          <p><strong>Estudio:</strong> <span id="pstudio">—</span></p>
+          <p><strong>Puesto elegido:</strong> <span id="prole">—</span></p>
+        </div>
+        <div style="margin-top:12px">
+          <small class="small">Instalación de documentos descargará los archivos desde la carpeta del proyecto (asegúrate de incluir: "DNA OFICIAL.docx", "about.docx", "more.docx").</small>
+        </div>
+      </div>
+    </div>
+
+    <div id="credArea" class="cred" style="margin-top:18px">
+      <div class="cred-card">
+        <h2 id="credTitle">CREDENCIAL DE COLABORADOR</h2>
+        <div style="margin-top:12px; font-size:16px">
+          <div><strong>NOMBRE:</strong> <span id="cname"></span></div>
+          <div><strong>PUESTO:</strong> <span id="cpos"></span></div>
+          <div><strong>PAÍS:</strong> <span id="ccountry"></span></div>
+          <div><strong>ORIGEN HIGH:</strong> <span id="corigin"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- invisible anchors for downloads -->
+    <a id="f1" href="DNA OFICIAL.docx" download style="display:none"></a>
+    <a id="f2" href="about.docx" download style="display:none"></a>
+    <a id="f3" href="more.docx" download style="display:none"></a>
+
+  </div>
+
+  <script>
+    /* Element refs */
+    const nameEl = document.getElementById('name');
+    const expEl = document.getElementById('experience');
+    const countryEl = document.getElementById('country');
+    const studioEl = document.getElementById('studio');
+    const positions = document.getElementById('positions');
+    const agreeDocs = document.getElementById('agreeDocs');
+    const checkedDone = document.getElementById('checkedDone');
+    const acceptBtn = document.getElementById('acceptBtn');
+    const installBtn = document.getElementById('installDocs');
+    const viewBtn = document.getElementById('viewDocs');
+
+    const pname = document.getElementById('pname');
+    const pexp = document.getElementById('pexp');
+    const pcountry = document.getElementById('pcountry');
+    const pstudio = document.getElementById('pstudio');
+    const prole = document.getElementById('prole');
+
+    const credArea = document.getElementById('credArea');
+    const cName = document.getElementById('cname');
+    const cPos = document.getElementById('cpos');
+    const cCountry = document.getElementById('ccountry');
+    const cOrigin = document.getElementById('corigin');
+
+    /* helper to update preview */
+    function updatePreview(){
+      pname.textContent = nameEl.value || '—';
+      pexp.textContent = expEl.value || '—';
+      pcountry.textContent = countryEl.value || '—';
+      pstudio.textContent = studioEl.options[studioEl.selectedIndex]?.text || '—';
+      const sel = document.querySelector('input[name="role"]:checked');
+      prole.textContent = sel ? (sel.parentNode.querySelector('span').innerText) : '—';
+    }
+
+    /* enable/disable positions depending on studio choice */
+    function applyStudioRules(){
+      const studio = studioEl.value;
+      const labels = positions.querySelectorAll('.position');
+      labels.forEach(l => { l.classList.remove('disabled'); l.style.opacity = 1; l.querySelector('input').disabled = false; });
+
+      if(studio === 'EULA'){
+        labels.forEach(l => {
+          if(l.dataset.role !== 'QA'){
+            l.classList.add('disabled'); l.querySelector('input').disabled = true; l.style.opacity = 0.45;
+          }
+        });
+      }else if(studio === 'NORTH'){
+        labels.forEach(l => {
+          if(l.dataset.role === 'OPTIM' || l.dataset.role === 'TRADUCTIONS'){
+            l.classList.add('disabled'); l.querySelector('input').disabled = true; l.style.opacity = 0.45;
+          }
+        });
+      }else if(studio === 'TECH'){
+        // all available
+      }
+      updatePreview();
+      validateForm();
+    }
+
+    /* install documents: trigger downloads (files must exist in same folder) */
+    installBtn.addEventListener('click', ()=>{
+      // trigger clicks for each anchor
+      document.getElementById('f1').click();
+      document.getElementById('f2').click();
+      document.getElementById('f3').click();
+      alert('Se han iniciado las descargas de los documentos (si están presentes en la carpeta del proyecto).');
+    });
+
+    viewBtn.addEventListener('click', ()=>{
+      // open files in new tabs if available
+      window.open('DNA OFICIAL.docx','_blank');
+      window.open('about.docx','_blank');
+      window.open('more.docx','_blank');
+    });
+
+    /* enable Accept button only when requirements met */
+    function validateForm(){
+      const okName = nameEl.value.trim().length > 0;
+      const okExp = expEl.value !== '';
+      const okCountry = countryEl.value !== '';
+      const okStudio = studioEl.value !== '';
+      const okDocAgree = agreeDocs.checked;
+      const okDone = checkedDone.checked;
+      const selRole = document.querySelector('input[name="role"]:checked');
+      const okRole = !!selRole;
+
+      // Only enable Accept when all true
+      const enable = okName && okExp && okCountry && okStudio && okDocAgree && okDone && okRole;
+      acceptBtn.disabled = !enable;
+    }
+
+    /* on accept: wipe main content graphics and show credential */
+    acceptBtn.addEventListener('click', ()=>{
+      // build credential
+      const selRole = document.querySelector('input[name="role"]:checked');
+      const roleText = selRole ? selRole.parentNode.querySelector('span').innerText : '';
+      cName.textContent = nameEl.value;
+      cPos.textContent = roleText;
+      cCountry.textContent = countryEl.value;
+      cOrigin.textContent = studioEl.options[studioEl.selectedIndex].text;
+
+      // remove mainArea content
+      const main = document.getElementById('mainArea');
+      main.innerHTML = '';
+
+      // hide install anchors too
+      document.querySelectorAll('a[download]').forEach(a=>a.remove());
+
+      // show credential
+      credArea.style.display = 'block';
+      credArea.scrollIntoView({behavior:'smooth'});
+    });
+
+    /* event listeners */
+    [nameEl, expEl, countryEl, studioEl, agreeDocs, checkedDone].forEach(el=> el.addEventListener('change', ()=>{ updatePreview(); applyStudioRules(); validateForm(); }));
+    nameEl.addEventListener('input', ()=>{ updatePreview(); validateForm(); });
+    positions.addEventListener('change', ()=>{ updatePreview(); validateForm(); });
+
+    // initialise
+    updatePreview();
+
+  </script>
+</body>
+</html>
